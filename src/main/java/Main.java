@@ -20,6 +20,7 @@ class Main {
                 System.out.println("\nWybierz opcje:");
                 System.out.println("1 - Dodaj nowego studenta");
                 System.out.println("2 - Wypisz wszystkich studentow");
+                System.out.println("3 - Wyszukaj studenta po imieniu");
                 System.out.println("0 - Wyjscie");
                 int wybor = scanner.nextInt();
 
@@ -37,6 +38,15 @@ class Main {
                     var students = s.getStudents();
                     for (Student current : students) {
                         System.out.println(current.ToString());
+                    }
+                } else if (wybor == 3) {
+                    System.out.print("Podaj imie studenta do wyszukania: ");
+                    String searchName = scanner.next();
+                    Student found = s.findStudentByName(searchName);
+                    if (found != null) {
+                        System.out.println("Znaleziono: " + found.ToString());
+                    } else {
+                        System.out.println("Nie znaleziono studenta o takim imieniu.");
                     }
                 } else if (wybor == 0) {
                     break;
