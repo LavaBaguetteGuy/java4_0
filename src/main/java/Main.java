@@ -24,13 +24,15 @@ class Main {
                 int wybor = scanner.nextInt();
 
                 if (wybor == 1) {
-                    System.out.print("Podaj imie studenta: ");
+                    System.out.print("Podaj imie: ");
                     String name = scanner.next();
-                    System.out.print("Podaj wiek studenta: ");
+                    System.out.print("Podaj nazwisko: ");
+                    String surname = scanner.next();
+                    System.out.print("Podaj wiek: ");
                     int age = scanner.nextInt();
                     System.out.print("Podaj date urodzenia (np. 2004-05-12): ");
                     String birthDate = scanner.next();
-                    s.addStudent(new Student(name, age, birthDate));
+                    s.addStudent(new Student(name, surname, age, birthDate));
                 } else if (wybor == 2) {
                     var students = s.getStudents();
                     for (Student current : students) {
@@ -43,7 +45,7 @@ class Main {
                 }
             }
         } catch (IOException e) {
-            System.out.println("Błąd operacji na pliku: " + e.getMessage());
+            System.out.println("Blad operacji na pliku: " + e.getMessage());
         }
     }
 }
