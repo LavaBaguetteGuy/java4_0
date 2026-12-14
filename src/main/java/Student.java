@@ -18,6 +18,7 @@ public class Student {
     public String GetBirthDate() { return BirthDate; }
 
     public void SetAge(int age) { Age = age; }
+    public void SetBirthDate(String birthDate) { BirthDate = birthDate; }
 
     public String ToString() {
         return Name + " " + Surname + " " + Integer.toString(Age) + " " + BirthDate;

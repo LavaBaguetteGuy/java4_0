@@ -1,12 +1,3 @@
-/*
-Kod bazowy programu Commit4_0: 
-• Program dodaje do prostej bazy danych (pliku db.txt) dane odnośnie Studentów.
-• Studenci dodawani są w klasie Main.
-• Wszyscy studenci są wypisywani na końcu klasy Main.
-• Klasa Service obsługuje odczyt i zapis do pliku bazy danych.
-• Klasa Student reprezentuje pojedynczego studenta (Imię, Wiek).
-*/
-
 import java.io.IOException;
 import java.util.Scanner;
 
@@ -22,6 +13,7 @@ class Main {
                 System.out.println("2 - Wypisz wszystkich studentow");
                 System.out.println("3 - Wyszukaj studenta po imieniu");
                 System.out.println("4 - Usun studenta");
+                System.out.println("5 - Zaktualizuj dane studenta (wiek i data urodzenia)");
                 System.out.println("0 - Wyjscie");
                 int wybor = scanner.nextInt();
 
@@ -56,6 +48,17 @@ class Main {
                     String surname = scanner.next();
                     s.removeStudent(name, surname);
                     System.out.println("Operacja usuwania zakonczona.");
+                } else if (wybor == 5) {
+                    System.out.print("Podaj imie studenta: ");
+                    String name = scanner.next();
+                    System.out.print("Podaj nazwisko studenta: ");
+                    String surname = scanner.next();
+                    System.out.print("Podaj nowy wiek: ");
+                    int newAge = scanner.nextInt();
+                    System.out.print("Podaj nowa date urodzenia (np. 2004-05-12): ");
+                    String newBirthDate = scanner.next();
+                    s.updateStudentData(name, surname, newAge, newBirthDate);
+                    System.out.println("Operacja aktualizacji zakonczona.");
                 } else if (wybor == 0) {
                     break;
                 } else {

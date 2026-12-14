@@ -53,4 +53,19 @@ public class Service {
         }
         b.close();
     }
+
+    public void updateStudentData(String name, String surname, int newAge, String newBirthDate) throws IOException {
+        var students = getStudents();
+        var f = new FileWriter("db.txt", false);
+        var b = new BufferedWriter(f);
+        for (Student current : students) {
+            if (current.GetName().equals(name) && current.GetSurname().equals(surname)) {
+                current.SetAge(newAge);
+                current.SetBirthDate(newBirthDate);
+            }
+            b.append(current.ToString());
+            b.newLine();
+        }
+        b.close();
+    }
 }
