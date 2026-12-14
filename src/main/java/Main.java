@@ -28,7 +28,9 @@ class Main {
                     String name = scanner.next();
                     System.out.print("Podaj wiek studenta: ");
                     int age = scanner.nextInt();
-                    s.addStudent(new Student(name, age));
+                    System.out.print("Podaj date urodzenia (np. 2004-05-12): ");
+                    String birthDate = scanner.next();
+                    s.addStudent(new Student(name, age, birthDate));
                 } else if (wybor == 2) {
                     var students = s.getStudents();
                     for (Student current : students) {
